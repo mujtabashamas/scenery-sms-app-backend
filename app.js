@@ -10,9 +10,10 @@ const path = require('path');
 const session = require('express-session');
 require("./constants/passport");
 
+const authRoute = require('./routes/auth.route');
+
 const app = express();
 
-mongoose.set('strictQuery', true);
 mongoose.set('strictQuery', true);
 mongoose
   .connect(CONSTANTS.MONGODB_URI)
@@ -43,5 +44,7 @@ app.use(passport.session());
 app.use(cors({
   credentials: true,
 }));
+
+app.use('/api/auth', authRoute);
 
 module.exports = app;
