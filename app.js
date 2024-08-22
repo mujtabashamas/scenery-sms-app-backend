@@ -1,4 +1,4 @@
-const CONSTANTS = require('../constants');
+const CONSTANTS = require('./constants');
 const express = require('express');
 const passport = require('passport');
 const mongoose = require('mongoose');
