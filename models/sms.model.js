@@ -2,12 +2,12 @@ const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
 const smsSchema = new Schema({
-  subject: {
+  to: {
     type: String,
     required: true,
     trim: true,
   },
-  body: {
+  message: {
     type: String,
     required: true,
     trim: true,

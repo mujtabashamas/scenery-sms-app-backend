@@ -4,10 +4,6 @@ var Schema = mongoose.Schema;
 var smsTaskSchema = new Schema({
   status: {
     type: String,
-    default: 'active'
-  },
-  status: {
-    type: String,
     default: 'pending'
   },
   type: {
@@ -18,16 +14,20 @@ var smsTaskSchema = new Schema({
     type: Array,
     default: []
   },
-  clientName: {
+  clientNumber: {
     type: String,
     default: ''
   },
-  strategyName: {
+  message: {
     type: String,
     default: ''
   },
   sendAt: {
     type: Date
+  },
+  response: {
+    type: Object,
+    default: {}
   },
   smsId: {
     type: Schema.Types.ObjectId,
