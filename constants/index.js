@@ -16,6 +16,17 @@ const SMSGLOBAL_API_KEY = process.env.SMSGLOBAL_API_KEY;
 const SMSGLOBAL_API_SECRET = process.env.SMSGLOBAL_API_SECRET;
 const SMSGLOBAL_NUMBER = process.env.SMSGLOBAL_NUMBER;
 
+const SMS_STATUSES = {
+  PENDING: 'pending',
+  SENT: 'sent',
+  FAILED: 'failed',
+};
+
+const SMS_TYPES = {
+  SINGLE: 'single',
+  CAMPAIGN: 'campaign',
+};
+
 module.exports = {
   MONGODB_URI,
   APP_NAME,
@@ -29,4 +40,6 @@ module.exports = {
   SMSGLOBAL_API_KEY,
   SMSGLOBAL_API_SECRET,
   SMSGLOBAL_NUMBER,
+  SMS_STATUSES,
+  SMS_TYPES
 };

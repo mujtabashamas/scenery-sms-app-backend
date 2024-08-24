@@ -14,16 +14,25 @@ var smsTaskSchema = new Schema({
     type: Array,
     default: []
   },
-  clientNumber: {
-    type: String,
-    default: ''
-  },
   message: {
     type: String,
     default: ''
   },
   sendAt: {
     type: Date
+  },
+  retryCount: {
+    type: Number,
+    default: 0
+  },
+  priority: {
+    type: String,
+    enum: ['low', 'normal', 'high'],
+    default: 'normal'
+  },
+  maxRetries: {
+    type: Number,
+    default: 3
   },
   response: {
     type: Object,
@@ -32,6 +41,10 @@ var smsTaskSchema = new Schema({
   smsId: {
     type: Schema.Types.ObjectId,
     ref: 'Sms'
+  },
+  userId: {
+    type: Schema.Types.ObjectId,
+    ref: 'User'
   }
 }, {
   timestamps: true

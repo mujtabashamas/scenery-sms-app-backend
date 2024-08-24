@@ -1,0 +1,133 @@
+const CONSTANTS = require('../constants');
+
+const userModel = require('../models/user.model');
+const smsTaskModel = require('../models/smsTask.model');
+
+const createSmsCampaign = async (req, res) => {
+  try {
+    const { clients, sendAt, message, priority } = req.body;
+    const user = req.user;
+
+    let smsCampaign = new smsTaskModel({
+      status: CONSTANTS.SMS_STATUSES.PENDING,
+      type: CONSTANTS.SMS_TYPES.CAMPAIGN,
+      clients,
+      sendAt: new Date(sendAt).getTime(),
+      message,
+      priority,
+      userId: user._id,
+    });
+    await smsCampaign.save();
+
+    return res.status(200).json({
+      message: 'Sms campaign created successfully',
+      result: smsCampaign,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: 'An Error Occured',
+      result: false
+    });
+  }
+};
+
+const getAllSmsCampaigns = async (req, res) => {
+  try {
+    const { type, status } = req.query;
+
+    const user = req.user;
+    const query = { userId: user._id };
+    if (type && type !== "") query.type = type;
+    if (status && status !== "") query.status = status;
+
+    const smsCampaigns = await smsTaskModel.find(query);
+
+    return res.status(200).json({
+      message: 'Sms campaigns fetched successfully',
+      result: smsCampaigns,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: 'An Error Occured',
+      result: false
+    });
+  }
+}
+
+const getSmsCampaign = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = req.user;
+    const smsCampaign = await smsTaskModel.findOne({ _id: id, userId: user._id });
+
+    return res.status(200).json({
+      message: 'Sms campaign fetched successfully',
+      result: smsCampaign,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: 'An Error Occured',
+      result: false
+    });
+  }
+}
+
+const updateSmsCampaign = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { clients, sendAt, message, priority } = req.body;
+
+    const user = req.user;
+    const smsCampaign = await smsTaskModel.findOne({ _id: id, userId: user._id });
+
+    smsCampaign.clients = clients;
+    smsCampaign.sendAt = new Date(sendAt).getTime();
+    smsCampaign.message = message;
+    smsCampaign.priority = priority;
+
+    await smsCampaign.save();
+
+    return res.status(200).json({
+      message: 'Sms campaign updated successfully',
+      result: smsCampaign,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: 'An Error Occured',
+      result: false
+    });
+  }
+}
+
+const deleteSmsCampaign = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = req.user;
+    await smsTaskModel.deleteOne({ _id: id, userId: user._id });
+
+    return res.status(200).json({
+      message: 'Sms campaign deleted successfully',
+      result: true,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: 'An Error Occured',
+      result: false
+    });
+  }
+}
+
+module.exports = {
+  createSmsCampaign,
+  getAllSmsCampaigns,
+  getSmsCampaign,
+  updateSmsCampaign,
+  deleteSmsCampaign
+};
