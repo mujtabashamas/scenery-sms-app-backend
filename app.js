@@ -11,6 +11,7 @@ const session = require('express-session');
 require("./constants/passport");
 
 const authRoute = require('./routes/auth.route');
+const smsRoute = require('./routes/sms.route');
 
 const app = express();
 
@@ -46,5 +47,6 @@ app.use(cors({
 }));
 
 app.use('/api/auth', authRoute);
+app.use('/api/sms', smsRoute);
 
 module.exports = app;
