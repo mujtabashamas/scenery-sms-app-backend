@@ -3,6 +3,29 @@ const CONSTANTS = require('../constants');
 const userModel = require('../models/user.model');
 const smsTaskModel = require('../models/smsTask.model');
 
+const analytics = async (req, res) => {
+  try {
+    const totalTasks = await SmsTask.countDocuments();
+    const pendingTasks = await SmsTask.countDocuments({ status: 'pending' });
+    const completedTasks = await SmsTask.countDocuments({ status: 'completed' });
+    const failedTasks = await SmsTask.countDocuments({ status: 'failed' });
+    const retryCounts = await SmsTask.aggregate([
+      { $group: { _id: null, totalRetries: { $sum: "$retryCount" } } }
+    ]);
+
+    return res.status(200).json({
+      totalTasks,
+      pendingTasks,
+      completedTasks,
+      failedTasks,
+      totalRetries: retryCounts.length > 0 ? retryCounts[0].totalRetries : 0
+    });
+  } catch (error) {
+    console.error('Error fetching analytics:', error);
+    return res.status(500).json({ error: 'An error occurred while fetching analytics data' });
+  }
+};
+
 const createSmsCampaign = async (req, res) => {
   try {
     const { name, clients, sendAt, message, priority } = req.body;
@@ -133,6 +156,7 @@ const deleteSmsCampaign = async (req, res) => {
 }
 
 module.exports = {
+  analytics,
   createSmsCampaign,
   getAllSmsCampaigns,
   getSmsCampaign,
