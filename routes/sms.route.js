@@ -11,7 +11,7 @@ const {
   deleteSmsCampaign
 } = require('../controllers/sms.controller');
 
-router.post('/create', authorization, createSmsCampaign);
+router.post('/', authorization, createSmsCampaign);
 router.get('/all', authorization, getAllSmsCampaigns);
 router.get('/:id', authorization, getSmsCampaign);
 router.put('/:id', authorization, updateSmsCampaign);
