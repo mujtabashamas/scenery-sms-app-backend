@@ -5,10 +5,11 @@ const smsTaskModel = require('../models/smsTask.model');
 
 const createSmsCampaign = async (req, res) => {
   try {
-    const { clients, sendAt, message, priority } = req.body;
+    const { name, clients, sendAt, message, priority } = req.body;
     const user = req.user;
 
     let smsCampaign = new smsTaskModel({
+      name,
       status: CONSTANTS.SMS_STATUSES.PENDING,
       type: CONSTANTS.SMS_TYPES.CAMPAIGN,
       clients,
@@ -34,12 +35,18 @@ const createSmsCampaign = async (req, res) => {
 
 const getAllSmsCampaigns = async (req, res) => {
   try {
-    const { type, status } = req.query;
+    const { search, type, status } = req.query;
 
     const user = req.user;
     const query = { userId: user._id };
     if (type && type !== "") query.type = type;
     if (status && status !== "") query.status = status;
+    if (search && search !== "") {
+      query.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { message: { $regex: search, $options: 'i' } },
+      ];
+    }
 
     const smsCampaigns = await smsTaskModel.find(query);
 
@@ -79,11 +86,12 @@ const getSmsCampaign = async (req, res) => {
 const updateSmsCampaign = async (req, res) => {
   try {
     const { id } = req.params;
-    const { clients, sendAt, message, priority } = req.body;
+    const { name, clients, sendAt, message, priority } = req.body;
 
     const user = req.user;
     const smsCampaign = await smsTaskModel.findOne({ _id: id, userId: user._id });
 
+    smsCampaign.name = name;
     smsCampaign.clients = clients;
     smsCampaign.sendAt = new Date(sendAt).getTime();
     smsCampaign.message = message;

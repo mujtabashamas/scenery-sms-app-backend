@@ -2,6 +2,10 @@ var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 
 var smsTaskSchema = new Schema({
+  name: {
+    type: String,
+    default: ''
+  },
   status: {
     type: String,
     default: 'pending'
