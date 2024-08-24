@@ -5,11 +5,11 @@ const smsTaskModel = require('../models/smsTask.model');
 
 const analytics = async (req, res) => {
   try {
-    const totalTasks = await SmsTask.countDocuments();
-    const pendingTasks = await SmsTask.countDocuments({ status: 'pending' });
-    const completedTasks = await SmsTask.countDocuments({ status: 'completed' });
-    const failedTasks = await SmsTask.countDocuments({ status: 'failed' });
-    const retryCounts = await SmsTask.aggregate([
+    const totalTasks = await smsTaskModel.countDocuments();
+    const pendingTasks = await smsTaskModel.countDocuments({ status: 'pending' });
+    const completedTasks = await smsTaskModel.countDocuments({ status: 'completed' });
+    const failedTasks = await smsTaskModel.countDocuments({ status: 'failed' });
+    const retryCounts = await smsTaskModel.aggregate([
       { $group: { _id: null, totalRetries: { $sum: "$retryCount" } } }
     ]);
 
