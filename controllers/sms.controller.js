@@ -14,11 +14,14 @@ const analytics = async (req, res) => {
     ]);
 
     return res.status(200).json({
-      totalTasks,
-      pendingTasks,
-      completedTasks,
-      failedTasks,
-      totalRetries: retryCounts.length > 0 ? retryCounts[0].totalRetries : 0
+      message: 'Analytics fetched successfully',
+      result: {
+        totalTasks,
+        pendingTasks,
+        completedTasks,
+        failedTasks,
+        totalRetries: retryCounts.length > 0 ? retryCounts[0].totalRetries : 0
+      }
     });
   } catch (error) {
     console.error('Error fetching analytics:', error);
