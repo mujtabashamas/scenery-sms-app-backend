@@ -31,7 +31,7 @@ const analytics = async (req, res) => {
 
 const createSmsCampaign = async (req, res) => {
   try {
-    const { name, clients, sendAt, message, priority } = req.body;
+    const { name, clients, senderId, sendAt, message, priority } = req.body;
     const user = req.user;
 
     let smsCampaign = new smsTaskModel({
@@ -39,6 +39,7 @@ const createSmsCampaign = async (req, res) => {
       status: CONSTANTS.SMS_STATUSES.PENDING,
       type: CONSTANTS.SMS_TYPES.CAMPAIGN,
       clients,
+      senderId,
       sendAt: new Date(sendAt).getTime(),
       message,
       priority,
@@ -112,12 +113,14 @@ const getSmsCampaign = async (req, res) => {
 const updateSmsCampaign = async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, clients, sendAt, message, priority } = req.body;
+    const { name, clients, sendAt, message, priority,
+      senderId } = req.body;
 
     const user = req.user;
     const smsCampaign = await smsTaskModel.findOne({ _id: id, userId: user._id });
 
     smsCampaign.name = name;
+    smsCampaign.senderId = senderId;
     smsCampaign.clients = clients;
     smsCampaign.sendAt = new Date(sendAt).getTime();
     smsCampaign.message = message;

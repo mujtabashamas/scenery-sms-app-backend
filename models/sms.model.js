@@ -12,6 +12,11 @@ const smsSchema = new Schema({
     required: true,
     trim: true,
   },
+  senderId: {
+    type: String,
+    required: true,
+    trim: true,
+  },
   sendAt: {
     type: Date,
     default: Date.now,

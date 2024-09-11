@@ -42,6 +42,10 @@ var smsTaskSchema = new Schema({
     type: Object,
     default: {}
   },
+  senderId: {
+    type: String,
+    default: ''
+  },
   smsId: {
     type: Schema.Types.ObjectId,
     ref: 'Sms'
