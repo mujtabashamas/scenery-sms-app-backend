@@ -75,7 +75,7 @@ const getAllSmsCampaigns = async (req, res) => {
       ];
     }
 
-    const smsCampaigns = await smsTaskModel.find(query);
+    const smsCampaigns = await smsTaskModel.find(query).sort({ createdAt: -1 });
 
     return res.status(200).json({
       message: 'Sms campaigns fetched successfully',

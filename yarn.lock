@@ -1975,6 +1975,11 @@ smart-buffer@^4.2.0:
   resolved "https://registry.npmjs.org/smart-buffer/-/smart-buffer-4.2.0.tgz"
   integrity sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg==
 
+smsglobal-node-sdk@../smsglobal-node-sdk/:
+  version "1.0.0"
+  dependencies:
+    axios "^1.7.7"
+
 "smsglobal-node-sdk@file:../smsglobal-node-sdk":
   version "1.0.0"
   dependencies:
