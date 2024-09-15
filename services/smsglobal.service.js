@@ -1,7 +1,5 @@
 const CONSTANTS = require('../constants');
 
-const CONSTANTS = require('../constants');
-
 // Import the SDK services you want to use
 const SmsGlobal = require('smsglobal-node-sdk');
 const config = {
@@ -43,7 +41,65 @@ const sendSMS = async (to, message, senderId) => {
       };
     }
 
-    const response = await smsglobal.sms.send(payload);
+    const response = await smsglobal.smsService.sendSms(payload);
+    console.log(response)
+    if (response?.data?.errors) {
+      return {
+        status: false,
+        message: "Failed to send SMS",
+        result: response.data.errors
+      };
+    }
+
+    return {
+      status: true,
+      message: "SMS Sent Successfully",
+      result: response
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      status: false,
+      message: "Failed to send SMS",
+      result: error
+    };
+  }
+}
+
+const sendBatchSMS = async (numbersTo, message, senderId) => {
+  try {
+    const payload = {
+      origin: senderId,
+      destinations: numbersTo,
+      message: message,
+    };
+
+    if (!to) {
+      return {
+        status: false,
+        message: "Please provide a valid phone number",
+        result: null
+      };
+    }
+
+    if (!message) {
+      return {
+        status: false,
+        message: "Please provide a valid message",
+        result: null
+      };
+    }
+
+    if (!senderId) {
+      return {
+        status: false,
+        message: "Please provide a valid sender ID",
+        result: null
+      };
+    }
+
+    const response = await smsglobal.smsService.sendSms(payload);
+    console.log(response)
     if (response?.data?.errors) {
       return {
         status: false,
@@ -153,6 +209,7 @@ const getIncomingSMS = async (id) => {
 
 module.exports = {
   sendSMS,
+  sendBatchSMS,
   sendOtp,
   getOutgoingSMSList,
   getIncomingSMS,

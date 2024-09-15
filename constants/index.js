@@ -17,13 +17,14 @@ const SMSGLOBAL_API_SECRET = process.env.SMSGLOBAL_API_SECRET;
 
 const SMS_STATUSES = {
   PENDING: 'pending',
-  SENT: 'sent',
+  RUNNING: 'running',
+  COMPLETED: 'completed',
   FAILED: 'failed',
 };
 
 const SMS_TYPES = {
   SINGLE: 'single',
-  CAMPAIGN: 'campaign',
+  BATCH: 'batch',
 };
 
 module.exports = {
