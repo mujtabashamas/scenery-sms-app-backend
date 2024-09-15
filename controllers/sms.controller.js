@@ -37,7 +37,7 @@ const createSmsCampaign = async (req, res) => {
     let smsCampaign = new smsTaskModel({
       name,
       status: CONSTANTS.SMS_STATUSES.PENDING,
-      type: clients.length > 1 ? CONSTANTS.SMS_TYPES.SINGLE : CONSTANTS.SMS_TYPES.BATCH,
+      type: clients.length > 1 ? CONSTANTS.SMS_TYPES.BATCH : CONSTANTS.SMS_TYPES.SINGLE,
       clients,
       senderId,
       sendAt: new Date(sendAt).getTime(),

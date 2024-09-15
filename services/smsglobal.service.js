@@ -74,7 +74,7 @@ const sendBatchSMS = async (numbersTo, message, senderId) => {
       message: message,
     };
 
-    if (!to) {
+    if (!numbersTo) {
       return {
         status: false,
         message: "Please provide a valid phone number",

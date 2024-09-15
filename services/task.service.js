@@ -6,7 +6,7 @@ const { sendSMS, sendBatchSMS } = require('./smsglobal.service');
 
 const checkSingleSmsTasks = async () => {
   try {
-    let smsTask = await smsTaskModel.find({ status: CONSTANTS.SMS_STATUSES.PENDING, type: CONSTANTS.SMS_TYPES.BATCH });
+    let smsTask = await smsTaskModel.find({ status: CONSTANTS.SMS_STATUSES.PENDING, type: CONSTANTS.SMS_TYPES.SINGLE });
     console.log(`[+] - ${smsTask.length} single sms tasks found`);
     if (smsTask.length > 0) {
       for (let i = 0; i < smsTask.length; i++) {
