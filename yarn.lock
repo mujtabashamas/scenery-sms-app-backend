@@ -1980,11 +1980,6 @@ smsglobal-node-sdk@../smsglobal-node-sdk/:
   dependencies:
     axios "^1.7.7"
 
-"smsglobal-node-sdk@file:../smsglobal-node-sdk":
-  version "1.0.0"
-  dependencies:
-    axios "^1.7.7"
-
 smsglobal@^1.2.4:
   version "1.2.4"
   resolved "https://registry.npmjs.org/smsglobal/-/smsglobal-1.2.4.tgz"

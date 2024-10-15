@@ -3,6 +3,11 @@ const CONSTANTS = require('../constants');
 const userModel = require('../models/user.model');
 const smsTaskModel = require('../models/smsTask.model');
 
+const {
+  sendSingleSmsTask,
+  sendBatchSmsTask
+} = require('../services/task.service');
+
 const analytics = async (req, res) => {
   try {
     const totalTasks = await smsTaskModel.countDocuments();
@@ -31,21 +36,32 @@ const analytics = async (req, res) => {
 
 const createSmsCampaign = async (req, res) => {
   try {
-    const { name, clients, senderId, sendAt, message, priority } = req.body;
+    let { name, clients, senderId, sendAt, message, priority } = req.body;
     const user = req.user;
 
+    sendAt = new Date(sendAt).getTime();
     let smsCampaign = new smsTaskModel({
       name,
       status: CONSTANTS.SMS_STATUSES.PENDING,
       type: clients.length > 1 ? CONSTANTS.SMS_TYPES.BATCH : CONSTANTS.SMS_TYPES.SINGLE,
       clients,
       senderId,
-      sendAt: new Date(sendAt).getTime(),
+      sendAt,
       message,
       priority,
       userId: user._id,
     });
     await smsCampaign.save();
+
+    // check send date
+    const now = new Date().getTime();
+    if (smsCampaign.sendAt <= now) {
+      if (smsCampaign.type === CONSTANTS.SMS_TYPES.SINGLE) {
+        await sendSingleSmsTask(smsCampaign);
+      } else {
+        await sendBatchSmsTask(smsCampaign);
+      }
+    }
 
     return res.status(200).json({
       message: 'Sms campaign created successfully',
